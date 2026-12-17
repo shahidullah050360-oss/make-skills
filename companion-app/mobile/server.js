@@ -44,6 +44,7 @@ async function chatStream({ text, personality, facts = [], history = [] }, send)
 }
 
 http.createServer((req, res) => {
+  if (req.url === '/healthz') { res.writeHead(200); return res.end('ok'); }
   if (req.method === 'POST' && req.url === '/chat') {
     if (!authorized(req)) { res.writeHead(401, { 'content-type': 'application/json' }); return res.end('{"error":"code"}'); }
     if (limited(req.socket.remoteAddress)) { res.writeHead(429, { 'content-type': 'application/json' }); return res.end('{"error":"rate"}'); }
