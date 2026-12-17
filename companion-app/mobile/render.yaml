@@ -1,0 +1,15 @@
+# Render Blueprint: one web service with automatic HTTPS. Secrets are set in the dashboard, never committed.
+services:
+  - type: web
+    name: lumo-mobile
+    runtime: docker
+    rootDir: companion-app/mobile
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: LUMO_ACCESS_CODE
+        sync: false
+      - key: LUMO_MODEL
+        value: claude-sonnet-5-5

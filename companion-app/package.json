@@ -1,0 +1,9 @@
+{
+  "name": "lumo-companion",
+  "version": "0.1.0",
+  "description": "Lumo: an original voice AI desktop companion (Phase 1 MVP)",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": { "start": "electron .", "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js && node --check src/store.js && node --check src/commands.js" },
+  "devDependencies": { "electron": "^33.0.0" }
+}

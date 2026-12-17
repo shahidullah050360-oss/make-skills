@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><title>Lumo</title>
+<style>
+body{margin:0;background:#0b1020;color:#dfe8ff;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}
+#orb{width:110px;height:110px;margin:16px auto 6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9fe8ff,#3a6bff 60%,#14204d);box-shadow:0 0 36px #3a6bff;animation:i 3s ease-in-out infinite}
+#orb.talk{animation:t .4s ease-in-out infinite}@keyframes i{50%{transform:scale(1.06)}}@keyframes t{50%{transform:scale(1.18)}}
+#log{flex:1;overflow:auto;padding:8px 14px}.m{margin:6px 0;padding:8px 12px;border-radius:12px;background:#18214a;max-width:85%}.u{background:#233a8a;margin-left:auto}
+.row{display:flex;gap:6px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+input,select,button{background:#18214a;color:#dfe8ff;border:1px solid #2c3a78;border-radius:10px;padding:10px;font-size:16px}input{flex:1;min-width:0}
+</style></head><body>
+<div id="orb"></div>
+<div class="row" style="padding-top:0"><select id="pers"></select><button id="forget">Forget me</button><select id="voice" style="max-width:110px"></select><label><input type="checkbox" id="mute" style="width:auto"> mute</label></div>
+<div id="log"></div>
+<div class="row"><input id="in" placeholder="Talk to Lumo…" autocomplete="off"><button id="mic" style="touch-action:none;user-select:none">🎤</button><button id="send">Send</button></div>
+<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 6px"><a href="privacy.html" style="color:inherit">Privacy</a> · AI replies can be wrong</p>
+<script src="app.js"></script></body></html>
